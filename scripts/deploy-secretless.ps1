@@ -709,7 +709,7 @@ if (Get-Command Invoke-Pester -ErrorAction SilentlyContinue) {
             $pesterConfig.Run.PassThru = $true
             $testResults = Invoke-Pester -Configuration $pesterConfig
             
-            if ($testResults.FailedCount -eq 0) {
+            if (($testResults.FailedCount + $testResults.FailedBlocksCount + $testResults.FailedContainersCount) -eq 0) {
                 Write-Host "✅ All infrastructure tests passed ($($testResults.PassedCount) tests)" -ForegroundColor Green
             } else {
                 Write-Host "⚠️ $($testResults.FailedCount) infrastructure tests failed" -ForegroundColor Yellow
